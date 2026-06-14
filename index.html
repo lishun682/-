@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>习惯打卡</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="today-panel" aria-labelledby="today-title">
+        <div class="today-heading">
+          <div>
+            <p class="eyebrow" id="selected-date-label">今天</p>
+            <h1 id="today-title">习惯打卡</h1>
+          </div>
+          <div class="score-card" aria-live="polite">
+            <span id="completed-count">0</span>
+            <small id="total-count">/ 0 项</small>
+          </div>
+        </div>
+
+        <form class="add-form" id="add-habit-form" autocomplete="off">
+          <label class="visually-hidden" for="habit-name">添加习惯</label>
+          <input id="habit-name" name="habit-name" type="text" maxlength="24" placeholder="添加想坚持的习惯">
+          <button type="submit">添加</button>
+        </form>
+
+        <div class="habit-list" id="habit-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="calendar-panel" aria-labelledby="calendar-title">
+        <div class="calendar-header">
+          <button class="icon-button" id="prev-month" type="button" aria-label="上个月">‹</button>
+          <h2 id="calendar-title"></h2>
+          <button class="icon-button" id="next-month" type="button" aria-label="下个月">›</button>
+        </div>
+
+        <div class="weekday-row" aria-hidden="true">
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span>六</span>
+          <span>日</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="day-detail">
+          <h3 id="detail-title">当天记录</h3>
+          <div id="detail-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
